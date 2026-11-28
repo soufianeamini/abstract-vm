@@ -6,7 +6,7 @@ project(
 )
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -120,3 +120,6 @@ add_executable(AvmTest test.cpp avm-tests/tests.cpp)
 target_link_libraries(AvmTest avm-parser avm-fmt avm-lexer avm-lib avm-virtual-machine)
 target_link_libraries(AvmTest gtest_main)
 add_test(NAME AvmTest COMMAND AvmTest)
+
+# reflection
+# target_compile_options(avm PRIVATE -freflection)
