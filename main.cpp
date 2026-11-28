@@ -7,7 +7,6 @@
 #include "avm-virtual-machine/Vm.hpp"
 #include <cstdio>
 #include <deque>
-#include <gtest/gtest.h>
 #include <stdexcept>
 #include <string>
 
@@ -108,27 +107,20 @@ std::deque<std::string> getArgs(int argc, char *argv[]) {
   return args;
 }
 
-constexpr bool test_mode{false};
-
 int main(int argc, char *argv[]) {
-  if constexpr (test_mode) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-  } else {
-    std::deque<std::string> args = getArgs(argc, argv);
-    try {
-      if (args.size() == 1) {
-        repl();
-      } else if (args.size() == 2) {
-        fileMode(args[1]);
-      } else if (args.size() > 2) {
-        handleOptions(args);
-      } else {
-        fmt::println(stderr, "Usage: ./avm [.avm file]");
-      }
-    } catch (std::exception &e) {
-      fmt::println(stderr, "{}", e.what());
+  std::deque<std::string> args = getArgs(argc, argv);
+  try {
+    if (args.size() == 1) {
+      repl();
+    } else if (args.size() == 2) {
+      fileMode(args[1]);
+    } else if (args.size() > 2) {
+      handleOptions(args);
+    } else {
+      fmt::println(stderr, "Usage: ./avm [.avm file]");
     }
-    return 0;
+  } catch (std::exception &e) {
+    fmt::println(stderr, "{}", e.what());
   }
+  return 0;
 }

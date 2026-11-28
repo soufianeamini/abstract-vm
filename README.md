@@ -20,6 +20,15 @@ ninja
 
 The project will take care of installing dependencies along with compiling the project.
 
+## How to run tests
+
+First, make sure you are inside the `build/` directory.
+
+Then, run:
+```
+ninja test
+```
+
 ## How to run
 
 First, make sure you are inside the `build/` directory.
