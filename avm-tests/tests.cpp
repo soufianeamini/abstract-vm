@@ -5,7 +5,6 @@
 #include <fmt/base.h>
 #include <fmt/format.h>
 #include <gtest/gtest.h>
-#include <stdexcept>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>

@@ -112,4 +112,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-target_link_libraries(avm gtest_main)
+
+# tests
+
+enable_testing()
+add_executable(AvmTest test.cpp avm-tests/tests.cpp)
+target_link_libraries(AvmTest avm-parser avm-fmt avm-lexer avm-lib avm-virtual-machine)
+target_link_libraries(AvmTest gtest_main)
+add_test(NAME AvmTest COMMAND AvmTest)
