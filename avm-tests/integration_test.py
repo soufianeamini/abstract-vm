@@ -1,4 +1,5 @@
-from subprocess import Popen, PIPE
+from subprocess import PIPE, Popen
+
 
 def run_program(args: list[str]) -> Popen[bytes]:
     p = Popen(["./avm"] + args, stdin=PIPE, stdout=PIPE)

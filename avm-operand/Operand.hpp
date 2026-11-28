@@ -2,7 +2,6 @@
 #include "../avm-exceptions/VmException.hpp"
 #include "IOperand.hpp"
 #include "OperandFactory.hpp"
-#include <cmath>
 #include <cstdint>
 #include <fmt/base.h>
 #include <fmt/format.h>
