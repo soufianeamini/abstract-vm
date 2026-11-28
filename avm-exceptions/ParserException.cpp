@@ -1,15 +1,15 @@
 #include "ParserException.hpp"
 #include <array>
-#include <fmt/format.h>
 #include <sstream>
 #include <stdexcept>
+#include <utility>
 
 const char *ParserException::what() const noexcept {
   static std::array<const char *, 4> messages{
       "Error: Syntax Error", "Error: Unkown Instruction", "Error: Overflow",
       "Error: Underflow"};
 
-  return messages.at(fmt::underlying(type));
+  return messages.at(std::to_underlying(type));
 }
 
 std::string ParserException::getLineInfo() const {

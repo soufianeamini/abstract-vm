@@ -2,8 +2,9 @@
 #include "../avm-lexer/Lexer.hpp"
 #include "../avm-parser/Parser.hpp"
 #include <optional>
+#include <print>
 
-static void validateInput(const std::string& input) {
+static void validateInput(const std::string &input) {
   Lexer lexer{};
   std::vector<Token> tokens = lexer.lex(input);
   Parser parser{tokens};
@@ -11,7 +12,7 @@ static void validateInput(const std::string& input) {
 
   if (parser.getErrorState()) {
     for (auto &error : parser.getErrors()) {
-      fmt::println("{}", error);
+      std::println("{}", error);
     }
     std::exit(1);
   }

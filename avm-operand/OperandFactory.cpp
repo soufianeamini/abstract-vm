@@ -2,12 +2,12 @@
 #include "IOperand.hpp"
 #include "Operand.hpp"
 #include <cstdint>
-#include <fmt/format.h>
+#include <format>
 
 IOperand const *OperandFactory::createOperand(eOperandType type,
                                               std::string const &value) const {
   std::function<IOperand const *(const OperandFactory *, std::string const &)>
-      createOp = createFunctions[fmt::underlying(type)];
+      createOp = createFunctions[std::to_underlying(type)];
 
   const IOperand *operand = createOp(this, value);
   return operand;
@@ -34,6 +34,6 @@ IOperand const *OperandFactory::createDouble(std::string const &value) const {
 }
 
 std::string format_as(const IOperand &op) {
-  return fmt::format("Operand {{ Op: {}, value: {} }}",
-                     fmt::underlying(op.getType()), op.toString());
+  return std::format("Operand {{ Op: {}, value: {} }}",
+                     std::to_underlying(op.getType()), op.toString());
 }

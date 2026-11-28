@@ -1,7 +1,5 @@
 #include "Vm.hpp"
 #include "../avm-exceptions/VmException.hpp"
-#include <fmt/base.h>
-#include <fmt/format.h>
 #include <string>
 
 Vm::Vm() {}

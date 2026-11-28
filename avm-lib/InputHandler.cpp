@@ -1,6 +1,4 @@
 #include "InputHandler.hpp"
-#include <fmt/base.h>
-#include <fmt/format.h>
 #include <fstream>
 #include <iostream>
 #include <optional>

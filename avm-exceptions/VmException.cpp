@@ -1,6 +1,6 @@
 #include "VmException.hpp"
 #include <array>
-#include <fmt/format.h>
+#include <utility>
 
 const char *VmException::what() const noexcept {
   static std::array<const char *, 7> messages{
@@ -13,10 +13,11 @@ const char *VmException::what() const noexcept {
       "Error: Stack has less than two values on arithmetic instruction",
   };
 
-  return messages.at(fmt::underlying(type));
+  return messages.at(std::to_underlying(type));
 }
 
 std::string format_as(const VmException::Type &t) {
+  // TODO: Use reflection here
   // clang-format off
 	switch (t) {
 		case VmException::Type::Overflow: return "Overflow";

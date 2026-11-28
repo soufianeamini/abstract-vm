@@ -4,6 +4,7 @@
 #include "Instruction.hpp"
 #include "VmValue.hpp"
 #include <deque>
+#include <format>
 #include <optional>
 #include <vector>
 
@@ -107,7 +108,7 @@ public:
       } catch (ParserException &e) {
         hasErrored = true;
         recoverParser();
-        std::string errMsg{fmt::format("{} {}", e.what(), e.getLineInfo())};
+        std::string errMsg{std::format("{} {}", e.what(), e.getLineInfo())};
         errors.push_back(errMsg);
       }
     }

@@ -3,12 +3,11 @@
 #include "IOperand.hpp"
 #include "OperandFactory.hpp"
 #include <cstdint>
-#include <fmt/base.h>
-#include <fmt/format.h>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <type_traits>
+#include <utility>
 
 template <eOperandType E, class T> class Operand : public IOperand {
 private:
@@ -31,7 +30,7 @@ public:
 
     return *this;
   }
-  int getPrecision(void) const { return fmt::underlying(E); }
+  int getPrecision(void) const { return std::to_underlying(E); }
   eOperandType getType(void) const { return E; }
   IOperand const *operator+(IOperand const &rhs) const {
     OperandFactory of;

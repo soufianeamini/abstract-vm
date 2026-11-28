@@ -1,6 +1,5 @@
 #include "Lexer.hpp"
 #include "Token.hpp"
-#include <fmt/base.h>
 #include <map>
 #include <string>
 #include <vector>

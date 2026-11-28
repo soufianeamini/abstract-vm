@@ -7,11 +7,13 @@
 #include "avm-virtual-machine/Vm.hpp"
 #include <cstdio>
 #include <deque>
+#include <print>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 void printInstruction(const Instruction &i) {
-  fmt::println("Instruction: {}, Value: {}", fmt::underlying(i.command),
+  std::println("Instruction: {}, Value: {}", std::to_underlying(i.command),
                i.value.value);
 }
 
@@ -24,14 +26,14 @@ void fileMode(std::string filename) {
 
   if (parser.getErrorState()) {
     for (auto &error : parser.getErrors()) {
-      fmt::println("{}", error);
+      std::println("{}", error);
     }
     std::exit(1);
   }
 
   Vm vm{instructions};
   vm.interpret();
-  fmt::print("{}", vm.getOutput());
+  std::print("{}", vm.getOutput());
 }
 
 void repl() {
@@ -60,14 +62,14 @@ void repl() {
   auto instructions = parser.parse<Repl>();
   if (parser.getErrorState()) {
     for (const auto &error : parser.getErrors()) {
-      fmt::println(stderr, "{}", error);
+      std::println(stderr, "{}", error);
     }
     std::exit(1);
   }
 
   Vm vm{instructions};
   vm.interpret();
-  fmt::print("{}", vm.getOutput());
+  std::print("{}", vm.getOutput());
 }
 
 void formatFile(std::string filename) {
@@ -75,9 +77,9 @@ void formatFile(std::string filename) {
   std::string source{InputHandler::readFile(filename)};
 
   if (auto formattedString{formatter.formatAvm(source)}) {
-    fmt::println("{}", *formattedString);
+    std::println("{}", *formattedString);
   } else {
-    fmt::println(stderr, "Error, couldn't format file: Invalid avm program.");
+    std::println(stderr, "Error, couldn't format file: Invalid avm program.");
   }
 }
 
@@ -89,10 +91,10 @@ void handleOptions(std::deque<std::string> args) {
     if (option == "--format") {
       formatFile(value);
     } else {
-      fmt::println(stderr, "Usage: ./avm --format <.amv-file>");
+      std::println(stderr, "Usage: ./avm --format <.amv-file>");
     }
   } catch (std::out_of_range &e) {
-    fmt::println(stderr, "Usage: ./avm --format <.amv-file>");
+    std::println(stderr, "Usage: ./avm --format <.amv-file>");
   }
 }
 
@@ -115,10 +117,10 @@ int main(int argc, char *argv[]) {
     } else if (args.size() > 2) {
       handleOptions(args);
     } else {
-      fmt::println(stderr, "Usage: ./avm [.avm file]");
+      std::println(stderr, "Usage: ./avm [.avm file]");
     }
   } catch (std::exception &e) {
-    fmt::println(stderr, "{}", e.what());
+    std::println(stderr, "{}", e.what());
   }
   return 0;
 }

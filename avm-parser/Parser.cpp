@@ -3,8 +3,6 @@
 #include "../avm-lib/utils.hpp"
 #include "Instruction.hpp"
 #include "VmValue.hpp"
-#include <fmt/base.h>
-#include <fmt/format.h>
 #include <optional>
 #include <stdexcept>
 #include <string>

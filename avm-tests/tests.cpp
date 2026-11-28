@@ -1,9 +1,8 @@
 #include "../avm-lexer/Lexer.hpp"
 #include "../avm-parser/Parser.hpp"
 #include "../avm-virtual-machine/Vm.hpp"
+#include "Token.hpp"
 #include <cstdlib>
-#include <fmt/base.h>
-#include <fmt/format.h>
 #include <gtest/gtest.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -98,9 +97,12 @@ TEST(Lexer, SubjectProgram) {
     auto a = tokens[i];
     auto b = test_tokens[i];
 
-    ASSERT_EQ(a.type, b.type) << fmt::format("a: {}, b: {}", a, b);
-    ASSERT_EQ(a.literal, b.literal) << fmt::format("a: {}, b: {}", a, b);
-    ASSERT_EQ(a.line, b.line) << fmt::format("a: {}, b: {}", a, b);
+    ASSERT_EQ(a.type, b.type)
+        << std::format("a: {}, b: {}", format_as(a), format_as(b));
+    ASSERT_EQ(a.literal, b.literal)
+        << std::format("a: {}, b: {}", format_as(a), format_as(b));
+    ASSERT_EQ(a.line, b.line)
+        << std::format("a: {}, b: {}", format_as(a), format_as(b));
   }
 
   exit(EXIT_SUCCESS);
