@@ -28,5 +28,5 @@ struct Token {
   int line;
 };
 
-std::string format_as(const Token& t);
-std::string format_as(const TokenType& t);
+std::string format_as(const Token &t);
+std::string format_as(const TokenType &t);
