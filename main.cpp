@@ -31,7 +31,7 @@ void fileMode(std::string filename) {
 
   Vm vm{instructions};
   vm.interpret();
-  fmt::print(vm.getOutput());
+  fmt::print("{}", vm.getOutput());
 }
 
 void repl() {
@@ -67,11 +67,10 @@ void repl() {
 
   Vm vm{instructions};
   vm.interpret();
-  fmt::print(vm.getOutput());
+  fmt::print("{}", vm.getOutput());
 }
 
-void formatFile(std::string filename, std::deque<std::string> args) {
-  (void)args;
+void formatFile(std::string filename) {
   Formatter formatter{};
   std::string source{InputHandler::readFile(filename)};
 
@@ -88,8 +87,7 @@ void handleOptions(std::deque<std::string> args) {
     std::string option = args.at(0);
     std::string value = args.at(1);
     if (option == "--format") {
-      args.pop_front();
-      formatFile(value, args);
+      formatFile(value);
     } else {
       fmt::println(stderr, "Usage: ./avm --format <.amv-file>");
     }
