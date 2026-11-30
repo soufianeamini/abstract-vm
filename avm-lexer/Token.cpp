@@ -1,5 +1,6 @@
 #include "./Token.hpp"
 #include <format>
+#include <meta>
 #include <utility>
 
 std::string format_as(const Token &t) {
@@ -10,28 +11,18 @@ std::string format_as(const Token &t) {
                      std::to_underlying(t.type), literal, t.line);
 }
 
-std::string format_as(const TokenType &t) {
-  // TODO: Replace this with c++26 reflection
-  // clang-format off
-	switch (t) {
-		case TokenType::Word: return "Word";
-		case TokenType::Push: return "Push";
-		case TokenType::Pop: return "Pop";
-		case TokenType::Dump: return "Dump";
-		case TokenType::Assert: return "Assert";
-		case TokenType::Add: return "Add";
-		case TokenType::Sub: return "Sub";
-		case TokenType::Mul: return "Mul";
-		case TokenType::Div: return "Div";
-		case TokenType::Mod: return "Mod";
-		case TokenType::Print: return "Print";
-		case TokenType::Exit: return "Exit";
-		case TokenType::LeftParen: return "LeftParen";
-		case TokenType::RightParen: return "RightParen";
-		case TokenType::EndOfProgram: return "EndOfProgram";
-		case TokenType::Sep: return "Sep";
-		case TokenType::Dummy: return "Dummy";
-		default: return "(Unknown TokenType type)";
-	}
-  // clang-format on
+constexpr std::string get_enum_names(const TokenType &t) {
+  constexpr static auto enums =
+      define_static_array(enumerators_of(^^TokenType));
+
+  template for (constexpr auto member : enums) {
+    constexpr TokenType value = [:member:];
+    if (value == t) {
+      return std::string{identifier_of(member)};
+    }
+  }
+
+  return "(Unknown TokenType type)";
 }
+
+std::string format_as(const TokenType &t) { return get_enum_names(t); }
