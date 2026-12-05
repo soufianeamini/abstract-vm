@@ -1,4 +1,5 @@
 #include "VmException.hpp"
+#include "../avm-reflection/reflection.hpp"
 #include <array>
 #include <utility>
 
@@ -16,21 +17,7 @@ const char *VmException::what() const noexcept {
   return messages.at(std::to_underlying(type));
 }
 
-std::string format_as(const VmException::Type &t) {
-  // TODO: Use reflection here
-  // clang-format off
-	switch (t) {
-		case VmException::Type::Overflow: return "Overflow";
-		case VmException::Type::Underflow: return "Underflow";
-		case VmException::Type::EmptyStack: return "EmptyStack";
-		case VmException::Type::DivisionByZero: return "DivisionByZero";
-		case VmException::Type::NoExitInstruction: return "NoExitInstruction";
-		case VmException::Type::Assert: return "Assert";
-		case VmException::Type::TooFewStackValues: return "TooFewStackValues";
-		default: return "(Uknown VmException type)";
-	}
-  // clang-format on
-}
+std::string format_as(const VmException::Type &t) { return get_enum_names(t); }
 
 VmException::VmException() {}
 VmException::VmException(Type type) : type(type) {}

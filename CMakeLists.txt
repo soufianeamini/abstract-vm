@@ -5,6 +5,11 @@ project(
 	VERSION 1.0.0
 )
 
+
+# reflection
+set(CMAKE_CXX_FLAGS "-freflection ${CMAKE_CXX_FLAGS}")
+
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,6 +17,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(avm)
 add_library(avm-arithmetic INTERFACE)
+add_library(avm-reflection INTERFACE)
 add_library(avm-exceptions)
 add_library(avm-fmt)
 add_library(avm-lexer)
@@ -31,6 +37,13 @@ target_sources(
 	FILE_SET HEADERS
 	BASE_DIRS avm-arithmetic/
 	FILES avm-arithmetic/checked_arithmetic.hpp
+)
+target_sources(
+	avm-reflection
+	PUBLIC
+	FILE_SET HEADERS
+	BASE_DIRS avm-reflection/
+	FILES avm-reflection/reflection.hpp
 )
 target_sources(
 	avm-exceptions
@@ -107,6 +120,3 @@ add_executable(AvmTest test.cpp avm-tests/tests.cpp)
 target_link_libraries(AvmTest avm-parser avm-fmt avm-lexer avm-lib avm-virtual-machine)
 target_link_libraries(AvmTest gtest_main)
 add_test(NAME AvmTest COMMAND AvmTest)
-
-# reflection
-# target_compile_options(avm PRIVATE -freflection)
