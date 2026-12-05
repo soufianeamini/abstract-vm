@@ -12,8 +12,9 @@ std::string format_as(const Token &t) {
 }
 
 constexpr std::string get_enum_names(const TokenType &t) {
-  constexpr static auto enums =
-      define_static_array(enumerators_of(^^TokenType));
+  constexpr std::meta::info typ = ^^TokenType;
+
+  constexpr static auto enums = define_static_array(enumerators_of(typ));
 
   template for (constexpr auto member : enums) {
     constexpr TokenType value = [:member:];
@@ -22,7 +23,7 @@ constexpr std::string get_enum_names(const TokenType &t) {
     }
   }
 
-  return "(Unknown TokenType type)";
+  return std::format("(Unknown {} type)", identifier_of(typ));
 }
 
 std::string format_as(const TokenType &t) { return get_enum_names(t); }
