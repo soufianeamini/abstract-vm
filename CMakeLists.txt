@@ -17,6 +17,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(avm)
 add_library(avm-arithmetic INTERFACE)
+add_library(avm-reflection INTERFACE)
 add_library(avm-exceptions)
 add_library(avm-fmt)
 add_library(avm-lexer)
@@ -36,6 +37,13 @@ target_sources(
 	FILE_SET HEADERS
 	BASE_DIRS avm-arithmetic/
 	FILES avm-arithmetic/checked_arithmetic.hpp
+)
+target_sources(
+	avm-reflection
+	PUBLIC
+	FILE_SET HEADERS
+	BASE_DIRS avm-reflection/
+	FILES avm-reflection/reflection.hpp
 )
 target_sources(
 	avm-exceptions

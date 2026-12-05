@@ -1,4 +1,5 @@
 #include "ParserException.hpp"
+#include "../avm-reflection/reflection.hpp"
 #include <array>
 #include <sstream>
 #include <stdexcept>
@@ -21,15 +22,7 @@ std::string ParserException::getLineInfo() const {
 }
 
 std::string format_as(const ParserException::Type &t) {
-  // clang-format off
-  switch (t) {
-		case ParserException::Type::SyntaxError: return "SyntaxError";
-		case ParserException::Type::UnknownInstruction: return "UnknownInstruction";
-		case ParserException::Type::Overflow: return "Overflow";
-		case ParserException::Type::Underflow: return "Underflow";
-		default: return "(Unknown ParserException type)";
-  }
-  // clang-format on
+  return get_enum_names(t);
 }
 
 ParserException::ParserException() : std::runtime_error("") {}
